@@ -71,7 +71,7 @@ export default function Footer() {
           <div className="flex flex-col items-center md:items-start gap-2">
             <Logo inverted />
             <p className="text-sm text-brand-100/70 mt-1">
-              Arquitectura y desarrollo de software freelance
+              Arquitectura y desarrollo de software
             </p>
           </div>
 
