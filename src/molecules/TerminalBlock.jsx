@@ -7,24 +7,20 @@ const LINES = [
 
 export default function TerminalBlock() {
   return (
-    <div className="max-w-2xl w-full border-3 border-brand-mid shadow-brutal bg-black">
-      <div className="flex items-center gap-2 px-4 py-3 border-b-3 border-black bg-brand-dark">
-        <span className="w-3 h-3 bg-red-500 brutal-border border-black block" />
-        <span className="w-3 h-3 bg-brand-accent brutal-border border-black block" />
-        <span className="w-3 h-3 bg-green-400 brutal-border border-black block" />
-        <span className="font-mono text-xs text-brand-light ml-2 select-none">
-          adara@portfolio ~ %
-        </span>
+    <div className="max-w-xl w-full overflow-hidden rounded-xl border border-slate-800 bg-[#0d1b2a] shadow-lift">
+      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/5 bg-white/[0.03]">
+        <span className="w-2.5 h-2.5 rounded-full bg-slate-600" />
+        <span className="w-2.5 h-2.5 rounded-full bg-slate-600" />
+        <span className="w-2.5 h-2.5 rounded-full bg-slate-600" />
+        <span className="font-mono text-xs text-slate-400 ml-2 select-none">adara@portfolio</span>
       </div>
 
-      <div className="p-5 md:p-6">
-        <p className="font-mono text-brand-accent text-sm mb-3 select-none">
-          $ whoami --interests
-        </p>
-        <ul className="flex flex-col gap-1" aria-label="Intereses de Adara">
+      <div className="p-5">
+        <p className="font-mono text-brand-300 text-sm mb-3 select-none">$ whoami --interests</p>
+        <ul className="flex flex-col gap-1.5" aria-label="Intereses de Adara">
           {LINES.map((line) => (
-            <li key={line} className="font-mono text-sm md:text-base text-white flex items-start gap-2">
-              <span className="text-brand-mid select-none flex-shrink-0">{'>'}</span>
+            <li key={line} className="font-mono text-sm text-slate-200 flex items-start gap-2">
+              <span className="text-brand-400 select-none shrink-0">›</span>
               <span>{line}</span>
             </li>
           ))}

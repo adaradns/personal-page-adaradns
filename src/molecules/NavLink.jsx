@@ -3,10 +3,9 @@ export default function NavLink({ href, children, onClick }) {
     <a
       href={href}
       onClick={onClick}
-      className="font-heading font-600 text-sm uppercase tracking-wider text-black dark:text-white hover:text-brand-dark dark:hover:text-brand-accent transition-colors duration-150 cursor-pointer relative group"
+      className="text-sm font-semibold text-slate-600 hover:text-brand-700 transition-colors duration-150 cursor-pointer"
     >
       {children}
-      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-accent group-hover:w-full transition-all duration-200" />
     </a>
   )
 }

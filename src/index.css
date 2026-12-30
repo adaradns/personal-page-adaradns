@@ -1,68 +1,80 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  /* Paleta celeste, sobria y asociada al sector salud */
+  --color-brand-50: #f0f8fd;
+  --color-brand-100: #e0f1fb;
+  --color-brand-200: #b9e2f6;
+  --color-brand-300: #7ccbef;
+  --color-brand-400: #38b0e3;
+  --color-brand-500: #1495d0;
+  --color-brand-600: #0777b0;
+  --color-brand-700: #075f8f;
+  --color-brand-800: #0b5076;
+  --color-brand-900: #0f4262;
+
+  /* Neutros para texto y superficies */
+  --color-ink: #0f1e2e;
+
+  --font-heading: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(15 30 46 / 0.04), 0 4px 16px rgb(15 30 46 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(15 30 46 / 0.05), 0 12px 32px rgb(15 30 46 / 0.1);
+}
 
 @layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-slate-200, currentcolor);
+  }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
   }
 
   body {
-    font-family: 'Inter', sans-serif;
-    background-color: #fafafa;
-    color: #0a0a0a;
+    font-family: var(--font-body);
+    background-color: #ffffff;
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
   }
 }
 
-@layer utilities {
-  .brutal-border {
-    border: 3px solid #000000;
-  }
-
-  .brutal-shadow {
-    box-shadow: 4px 4px 0px 0px #000000;
-  }
-
-  .brutal-shadow-lg {
-    box-shadow: 6px 6px 0px 0px #000000;
-  }
-
-  .brutal-shadow-sm {
-    box-shadow: 2px 2px 0px 0px #000000;
-  }
-
-  .brutal-hover {
-    transition: box-shadow 0.1s ease, transform 0.1s ease;
-  }
-
-  .brutal-hover:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px 0px #000000;
-  }
-
-  .section-padding {
-    @apply py-20 px-4 md:px-8 lg:px-16;
-  }
-
-  .container-max {
-    @apply max-w-6xl mx-auto;
-  }
+@utility section-padding {
+  @apply py-20 md:py-28 px-4 md:px-8;
 }
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+@utility container-max {
+  @apply max-w-6xl mx-auto;
 }
 
-.cursor-blink {
-  animation: blink 1s step-end infinite;
+@utility card {
+  @apply rounded-xl border border-slate-200 bg-white;
+}
+
+/* Patron de puntos de fondo en "Sobre mi" */
+.about-dots {
+  background-image: radial-gradient(var(--color-brand-300) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  opacity: 0.35;
+}
+
+/* Patron de puntos junto a la foto del inicio */
+.hero-dots {
+  background-image: radial-gradient(var(--color-brand-300) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  opacity: 0.6;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -70,11 +82,8 @@
     scroll-behavior: auto;
   }
 
-  .brutal-hover:hover {
-    transform: none;
-  }
-
   * {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

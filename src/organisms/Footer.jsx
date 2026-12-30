@@ -30,21 +30,17 @@ function InstagramIcon({ size = 20, className = '' }) {
   )
 }
 
-function HashnodeIcon({ size = 20, className = '' }) {
+function GithubIcon({ size = 20, className = '' }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 337 337"
+      viewBox="0 0 24 24"
       fill="currentColor"
       className={className}
       aria-hidden="true"
     >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M168.5 0C75.426 0 0 75.426 0 168.5S75.426 337 168.5 337 337 261.574 337 168.5 261.574 0 168.5 0zm-7.8 97.3l80.6 80.6a11.09 11.09 0 0 1 0 15.7l-80.6 80.6a11.09 11.09 0 0 1-15.7 0l-80.6-80.6a11.09 11.09 0 0 1 0-15.7l80.6-80.6a11.09 11.09 0 0 1 15.7 0z"
-      />
+      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
     </svg>
   )
 }
@@ -61,25 +57,25 @@ const socialLinks = [
     label: 'Instagram de Codea Seguro',
   },
   {
-    href: 'https://codeaseguro.hashnode.dev/',
-    icon: HashnodeIcon,
-    label: 'Blog en Hashnode de Codea Seguro',
+    href: 'https://github.com/adaradns',
+    icon: GithubIcon,
+    label: 'GitHub de Adara',
   },
 ]
 
 export default function Footer() {
   return (
-    <footer className="bg-black brutal-border border-b-0 border-l-0 border-r-0">
-      <div className="container-max px-4 md:px-8 py-10">
+    <footer className="bg-brand-900">
+      <div className="container-max px-4 md:px-8 py-12">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col items-center md:items-start gap-2">
-            <Logo />
-            <p className="font-body text-sm text-gray-400 mt-1">
-              Arquitecta de Software & Creadora de Contenido
+            <Logo inverted />
+            <p className="text-sm text-brand-100/70 mt-1">
+              Arquitectura y desarrollo de software freelance
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             {socialLinks.map(({ href, icon: Icon, label }) => (
               <a
                 key={href}
@@ -87,7 +83,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="w-10 h-10 brutal-border border-gray-600 bg-black text-gray-400 hover:bg-brand-accent hover:text-black hover:border-brand-accent flex items-center justify-center transition-colors duration-150 cursor-pointer"
+                className="w-10 h-10 rounded-lg bg-white/5 text-brand-100/80 hover:bg-white/15 hover:text-white flex items-center justify-center transition-colors duration-150 cursor-pointer"
               >
                 <Icon size={18} />
               </a>
@@ -95,12 +91,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between gap-2">
-          <p className="font-body text-xs text-gray-600">
-            &copy; {new Date().getFullYear()} Adara Denis. Todos los derechos reservados.
-          </p>
-          <p className="font-body text-xs text-gray-600">
-            Hecho con React + Vite + TailwindCSS
+        <div className="mt-10 pt-6 border-t border-white/10 text-center md:text-left">
+          <p className="text-xs text-brand-100/60">
+            &copy; {new Date().getFullYear()} Adara. Todos los derechos reservados.
           </p>
         </div>
       </div>

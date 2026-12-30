@@ -1,66 +1,53 @@
+import SectionTitle from '../atoms/SectionTitle'
+
 export default function About() {
   return (
     <section
       id="sobre-mi"
-      className="section-padding bg-brand-dark"
+      className="relative overflow-hidden section-padding bg-slate-50"
       aria-label="Seccion sobre mi"
     >
-      <div className="container-max">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          <div className="order-2 lg:order-1 flex justify-center">
-            <div className="relative">
-              <div className="w-72 h-72 md:w-80 md:h-80 brutal-border border-white brutal-shadow-white bg-brand-mid overflow-hidden flex items-center justify-center">
-                <img
-                  src="/logo-adara.png"
-                  alt="Adara Denis"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-brand-accent brutal-border border-white -z-10" />
-            </div>
-          </div>
+      {/* Fondo decorativo suave */}
+      <div
+        className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-200/40 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-brand-100/60 blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="about-dots absolute top-12 right-8 w-56 h-40 hidden md:block" aria-hidden="true" />
 
-          <div className="order-1 lg:order-2">
-            <div className="inline-block bg-brand-accent brutal-border border-white brutal-shadow-white px-4 py-1 mb-6">
-              <span className="font-heading font-700 text-sm uppercase tracking-widest text-black">
-                Mi Historia
-              </span>
-            </div>
-            <h2 className="font-heading font-700 text-4xl md:text-5xl uppercase leading-none text-white mb-8">
-              CONOCEME<br />
-              <span className="text-brand-accent">MEJOR</span>
-            </h2>
+      <div className="relative container-max">
+        <SectionTitle>Sobre mí</SectionTitle>
 
-            <div className="brutal-border border-white bg-white/10 p-6">
-              <p className="font-body text-white leading-relaxed text-base">
-                Hace muchisimo tiempo que me encanta todo lo relacionado con la informatica, pero
-                hace aproximadamente 9 años que me dedico profesionalmente a desarrollar software.
-                Durante mi experiencia aprendi y rompi muchas veces codigo, mi lema es:{' '}
-                <strong className="text-brand-accent">
-                  "Que hay que romper o desarmar para reconstruir y aprender mejor"
-                </strong>
-                , gracias a eso pude enfrentar el desafio de ser Arquitecta de Software, mi rol
-                actual.
-              </p>
-              <br />
-              <p className="font-body text-white leading-relaxed text-base">
-                Como me encanta aprender, tambien me gusta mucho trasmitir mis conocimientos,
-                siento que aprendo mucho haciendolo y que de alguna manera aporto a otra persona,
-                asi que tambien soy profe cuando me surge la posibilidad, y como descubri esto de
-                que me gusta mucho mostrar lo que se e interactuar desde noviembre del 2025 soy
-                creadora de contenido en el canal de YouTube{' '}
-                <a
-                  href="https://youtube.com/@codeaseguro"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-brand-accent underline hover:no-underline font-600"
-                >
-                  Codea Seguro
-                </a>
-                , y eso me encanta.
-              </p>
-            </div>
-          </div>
+        <div className="space-y-5 text-lg leading-relaxed text-slate-600">
+          <p>
+            La tecnología me apasiona desde siempre, y hace más de 9 años que me dedico
+            profesionalmente al desarrollo de software. Pasé por equipos y proyectos muy distintos,
+            y en cada uno aprendí algo nuevo sobre cómo construir sistemas que funcionen bien hoy
+            y sigan funcionando cuando crecen.
+          </p>
+          <p>
+            Esa experiencia es la que me trajo a mi rol actual como Arquitecta de Software, donde
+            mi trabajo es entender bien el problema antes de escribir la primera línea de código.
+          </p>
+          <p>
+            Como me encanta aprender, tambien me gusta mucho trasmitir mis conocimientos,
+            siento que aprendo mucho haciendolo y que de alguna manera aporto a otra persona,
+            asi que tambien soy profe cuando me surge la posibilidad, y como descubri esto de
+            que me gusta mucho mostrar lo que se e interactuar desde noviembre del 2025 soy
+            creadora de contenido en el canal de YouTube{' '}
+            <a
+              href="https://youtube.com/@codeaseguro"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600"
+            >
+              Codea Seguro
+            </a>
+            , y eso me encanta.
+          </p>
         </div>
       </div>
     </section>

@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import emailjs from '@emailjs/browser'
-import { Mail, Youtube, Send, AlertCircle, CheckCircle } from 'lucide-react'
+import { Mail, Send, AlertCircle, CheckCircle } from 'lucide-react'
+import { Youtube } from '../atoms/BrandIcons'
 import SectionTitle from '../atoms/SectionTitle'
 import ContactLink from '../molecules/ContactLink'
 import Button from '../atoms/Button'
+import { getEmail } from '../utils/email'
 
 function sanitize(value) {
   return value.replace(/[<>&"'/\\]/g, '')
@@ -13,26 +15,45 @@ function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 }
 
-const contactLinks = [
-  {
-    href: 'mailto:codeaseguro@gmail.com',
-    icon: Mail,
-    label: 'Email',
-    value: 'codeaseguro@gmail.com',
-  },
-  {
-    href: 'https://youtube.com/@codeaseguro',
-    icon: Youtube,
-    label: 'YouTube',
-    value: 'Codea Seguro',
-  },
-]
+const youtubeLink = {
+  href: 'https://youtube.com/@codeaseguro',
+  icon: Youtube,
+  label: 'Canal de YouTube Codea Seguro',
+}
+
+const inputBase =
+  'w-full rounded-lg border bg-white px-4 py-2.5 text-base text-ink placeholder:text-slate-400 transition-colors focus:outline-hidden focus:ring-4'
+const inputOk =
+  'border-slate-300 focus:border-brand-500 focus:ring-brand-100'
+const inputError = 'border-red-500 focus:border-red-500 focus:ring-red-100'
+
+function FieldError({ id, children }) {
+  return (
+    <p id={id} className="mt-1.5 text-sm text-red-600 flex items-center gap-1" role="alert">
+      <AlertCircle size={14} aria-hidden="true" />
+      {children}
+    </p>
+  )
+}
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState(null)
   const [submitting, setSubmitting] = useState(false)
+  // El email se arma recien en el navegador (ver utils/email.js)
+  const [contactEmail, setContactEmail] = useState('')
+
+  useEffect(() => {
+    setContactEmail(getEmail())
+  }, [])
+
+  const contactLinks = [
+    ...(contactEmail
+      ? [{ href: `mailto:${contactEmail}`, icon: Mail, label: 'Enviarme un email' }]
+      : []),
+    youtubeLink,
+  ]
 
   const validate = () => {
     const next = {}
@@ -82,57 +103,52 @@ export default function Contact() {
     }
   }
 
-  return (
-    <section
-      id="contacto"
-      className="section-padding bg-brand-dark"
-      aria-label="Seccion de contacto"
-    >
-      <div className="container-max">
-        <div className="inline-block bg-brand-accent brutal-border brutal-shadow px-4 py-1 mb-6">
-          <span className="font-heading font-700 text-sm uppercase tracking-widest text-black">
-            Hablemos
-          </span>
-        </div>
-        <SectionTitle accent className="text-brand-accent">
-          CONTACTO
-        </SectionTitle>
+  const labelClass = 'block text-sm font-semibold text-slate-700 mb-1.5'
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+  return (
+    <section id="contacto" className="section-padding bg-slate-50" aria-label="Seccion de contacto">
+      <div className="container-max">
+        <SectionTitle>Contame tu proyecto</SectionTitle>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
           <div className="flex flex-col gap-4">
-            <p className="font-body text-white text-base leading-relaxed mb-4">
-              Para colegas o gente que quiera{' '}
-              <span className="text-brand-accent font-600">aprender a programar</span>
-              : Si tienen alguna{' '}
-              <span className="text-brand-accent font-600">idea de contenido</span>
-              {' '}que pueda crear hablenme, leo los mails, y si tenes alguna{' '}
-              <span className="text-brand-accent font-600">duda tecnica</span>
-              {' '}o queres aprender algo tambien.{' '}
-              Si te interesa mi{' '}
-              <span className="text-brand-accent font-600">perfil como profesional</span>
-              , tambien hablame, seguramente algo pueda aportar.
+            <p className="text-lg text-slate-600 leading-relaxed">
+              ¿Tenés una idea, un producto que necesita crecer o un sistema que querés mejorar?
+              Escribime con una breve descripción de lo que buscás y te respondo para coordinar una
+              primera charla.
             </p>
-            {contactLinks.map((link) => (
-              <ContactLink key={link.href} {...link} />
-            ))}
+            <p className="text-slate-500 leading-relaxed mb-4">
+              Si querés aprender a programar o tenés una idea de contenido para el canal, también
+              podés escribirme.
+            </p>
+            <div className="flex gap-3">
+              {contactLinks.map((link) => (
+                <ContactLink key={link.href} {...link} />
+              ))}
+            </div>
           </div>
 
-          <div className="brutal-border border-white brutal-shadow-white bg-white dark:bg-night-card p-6 md:p-8">
+          <div className="card p-6 md:p-8">
             {status === 'success' ? (
               <div className="flex flex-col items-center gap-4 py-8 text-center">
-                <CheckCircle size={48} className="text-brand-light" aria-hidden="true" />
-                <p className="font-heading text-gray-500 font-700 text-xl uppercase">Mensaje enviado</p>
-                <p className="font-body text-gray-500 dark:text-gray-300">En cuanto lo vea te respondo.</p>
-                <Button onClick={() => setStatus(null)} variant="secondary" size="md">
+                <CheckCircle size={48} className="text-brand-500" aria-hidden="true" />
+                <p className="font-heading font-semibold text-xl text-ink">Mensaje enviado</p>
+                <p className="text-slate-600">En cuanto lo vea te respondo.</p>
+                <Button onClick={() => setStatus(null)} variant="secondary">
                   Enviar otro
                 </Button>
               </div>
             ) : status === 'error' ? (
               <div className="flex flex-col items-center gap-4 py-8 text-center">
-                <AlertCircle size={48} className="text-red-600" aria-hidden="true" />
-                <p className="font-heading font-700 text-xl uppercase">Algo salio mal</p>
-                <p className="font-body text-gray-600 dark:text-gray-300">Intenta de nuevo o escribime directamente a codeaseguro@gmail.com</p>
-                <Button onClick={() => setStatus(null)} variant="outline" size="md">
+                <AlertCircle size={48} className="text-red-500" aria-hidden="true" />
+                <p className="font-heading font-semibold text-xl text-ink">Algo salio mal</p>
+                <p className="text-slate-600">
+                  Intenta de nuevo o{' '}
+                  <a href={`mailto:${contactEmail}`} className="font-semibold text-brand-700 underline underline-offset-4">
+                    escribime por email
+                  </a>
+                </p>
+                <Button onClick={() => setStatus(null)} variant="secondary">
                   Reintentar
                 </Button>
               </div>
@@ -140,10 +156,7 @@ export default function Contact() {
               <form onSubmit={handleSubmit} noValidate aria-label="Formulario de contacto">
                 <div className="flex flex-col gap-5">
                   <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="block font-heading font-700 text-sm uppercase tracking-wide mb-2 dark:text-white"
-                    >
+                    <label htmlFor="contact-name" className={labelClass}>
                       Nombre
                     </label>
                     <input
@@ -154,25 +167,15 @@ export default function Contact() {
                       onChange={handleChange}
                       maxLength={80}
                       autoComplete="name"
-                      className={`w-full brutal-border px-4 py-3 font-body text-base dark:text-white dark:bg-night-bg focus:outline-none focus:ring-2 focus:ring-brand-dark ${
-                        errors.name ? 'border-red-600' : ''
-                      }`}
+                      className={`${inputBase} ${errors.name ? inputError : inputOk}`}
                       aria-describedby={errors.name ? 'error-name' : undefined}
                       aria-invalid={!!errors.name}
                     />
-                    {errors.name && (
-                      <p id="error-name" className="mt-1 text-sm text-red-600 flex items-center gap-1" role="alert">
-                        <AlertCircle size={14} aria-hidden="true" />
-                        {errors.name}
-                      </p>
-                    )}
+                    {errors.name && <FieldError id="error-name">{errors.name}</FieldError>}
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="block font-heading font-700 text-sm uppercase tracking-wide mb-2 dark:text-white"
-                    >
+                    <label htmlFor="contact-email" className={labelClass}>
                       Email
                     </label>
                     <input
@@ -183,25 +186,15 @@ export default function Contact() {
                       onChange={handleChange}
                       maxLength={120}
                       autoComplete="email"
-                      className={`w-full brutal-border px-4 py-3 font-body text-base dark:text-white dark:bg-night-bg focus:outline-none focus:ring-2 focus:ring-brand-dark ${
-                        errors.email ? 'border-red-600' : ''
-                      }`}
+                      className={`${inputBase} ${errors.email ? inputError : inputOk}`}
                       aria-describedby={errors.email ? 'error-email' : undefined}
                       aria-invalid={!!errors.email}
                     />
-                    {errors.email && (
-                      <p id="error-email" className="mt-1 text-sm text-red-600 flex items-center gap-1" role="alert">
-                        <AlertCircle size={14} aria-hidden="true" />
-                        {errors.email}
-                      </p>
-                    )}
+                    {errors.email && <FieldError id="error-email">{errors.email}</FieldError>}
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="contact-message"
-                      className="block font-heading font-700 text-sm uppercase tracking-wide mb-2 dark:text-white"
-                    >
+                    <label htmlFor="contact-message" className={labelClass}>
                       Mensaje
                     </label>
                     <textarea
@@ -211,18 +204,11 @@ export default function Contact() {
                       onChange={handleChange}
                       maxLength={1000}
                       rows={5}
-                      className={`w-full brutal-border px-4 py-3 font-body text-base dark:text-white dark:bg-night-bg focus:outline-none focus:ring-2 focus:ring-brand-dark resize-none ${
-                        errors.message ? 'border-red-600' : ''
-                      }`}
+                      className={`${inputBase} resize-none ${errors.message ? inputError : inputOk}`}
                       aria-describedby={errors.message ? 'error-message' : undefined}
                       aria-invalid={!!errors.message}
                     />
-                    {errors.message && (
-                      <p id="error-message" className="mt-1 text-sm text-red-600 flex items-center gap-1" role="alert">
-                        <AlertCircle size={14} aria-hidden="true" />
-                        {errors.message}
-                      </p>
-                    )}
+                    {errors.message && <FieldError id="error-message">{errors.message}</FieldError>}
                   </div>
 
                   <Button
@@ -233,7 +219,7 @@ export default function Contact() {
                     className="w-full justify-center"
                   >
                     <Send size={16} aria-hidden="true" />
-                    {submitting ? 'Enviando...' : 'Enviar Mensaje'}
+                    {submitting ? 'Enviando...' : 'Enviar mensaje'}
                   </Button>
                 </div>
               </form>

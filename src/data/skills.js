@@ -2,44 +2,43 @@ export const skillCategories = [
   {
     id: 'frontend',
     label: 'Frontend',
-    color: 'bg-brand-dark',
     skills: ['TypeScript', 'React', 'NextJS', 'TailwindCSS', 'MUI'],
   },
   {
     id: 'backend',
     label: 'Backend',
-    color: 'bg-brand-mid',
-    skills: ['NodeJS', 'Java', 'NestJS', 'Quarkus'],
+    skills: ['NodeJS', 'Java', 'NestJS', 'Quarkus', 'PHP', 'Laravel'],
+    subcategories: [
+      {
+        label: 'CMS',
+        skills: ['WordPress', 'Winter CMS'],
+      },
+    ],
   },
   {
     id: 'databases',
     label: 'Base de Datos',
-    color: 'bg-brand-mid',
     skills: ['MongoDB', 'PostgreSQL', 'Firestore', 'SQLite', 'MySQL'],
   },
   {
     id: 'infrastructure',
     label: 'Infraestructura',
-    color: 'bg-brand-darkest',
-    skills: ['Docker', 'Google Cloud Platform', 'Vercel', 'Apigee', 'NGINX', 'CI/CD', 'Kubernetes'],
+    skills: ['Docker', 'Google Cloud Platform', 'Vercel', 'Apigee', 'NGINX', 'CI/CD', 'Kubernetes', 'VPS', 'Hosting'],
   },
   {
     id: 'tools',
     label: 'Herramientas',
-    color: 'bg-brand-dark',
     skills: ['Git', 'VSCode', 'IntelliJ', 'GitHub', 'GitLab', 'Postman'],
     subcategories: [
       {
         label: 'IA',
-        color: 'bg-brand-mid',
-        skills: ['Claude Code', 'Manejo de Skills', 'Integraciones con LLMs'],
+        skills: ['Claude Code', 'Manejo de Skills', 'Integraciones con LLMs', 'Soluciones agénticas'],
       },
     ],
   },
   {
     id: 'methodologies',
     label: 'Metodologias',
-    color: 'bg-brand-mid',
     skills: ['Agile', 'Scrum', 'Design Thinking'],
   },
 ]

@@ -6,18 +6,11 @@ export default function Projects() {
   return (
     <section
       id="proyectos"
-      className="section-padding bg-brand-accent dark:bg-night-bg"
+      className="section-padding bg-white"
       aria-label="Seccion de proyectos destacados"
     >
       <div className="container-max">
-        <div className="brutal-border brutal-shadow bg-white inline-block px-4 py-1 mb-6">
-          <span className="font-heading font-700 text-sm uppercase tracking-widest">
-            Portfolio
-          </span>
-        </div>
-        <SectionTitle className="text-black">
-          PROYECTOS<br />DESTACADOS
-        </SectionTitle>
+        <SectionTitle>Proyectos</SectionTitle>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (

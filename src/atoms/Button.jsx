@@ -1,15 +1,16 @@
 const variants = {
-  primary: 'bg-brand-accent text-black hover:bg-brand-dark hover:text-brand-accent',
-  secondary: 'bg-brand-dark text-brand-accent hover:bg-black',
-  outline: 'bg-transparent text-black hover:bg-brand-dark hover:text-white',
-  ghost: 'bg-white text-black hover:bg-brand-accent',
-  pink: 'bg-brand-light text-white hover:bg-black hover:text-brand-light',
+  primary:
+    'bg-brand-400 text-ink shadow-sm hover:bg-brand-300 focus-visible:outline-brand-500',
+  secondary:
+    'bg-white text-brand-700 border border-brand-200 hover:bg-brand-50 hover:border-brand-300',
+  ghost:
+    'bg-transparent text-slate-700 hover:bg-slate-100',
 }
 
 const sizes = {
   sm: 'px-4 py-2 text-sm',
-  md: 'px-6 py-3 text-base',
-  lg: 'px-8 py-4 text-lg',
+  md: 'px-5 py-2.5 text-sm',
+  lg: 'px-6 py-3 text-base',
 }
 
 export default function Button({
@@ -25,7 +26,7 @@ export default function Button({
   'aria-label': ariaLabel,
 }) {
   const base =
-    'inline-flex items-center gap-2 font-heading font-700 brutal-border brutal-shadow brutal-hover cursor-pointer transition-colors duration-150 select-none'
+    'inline-flex items-center gap-2 rounded-lg font-semibold cursor-pointer transition-colors duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2'
   const classes = `${base} ${variants[variant]} ${sizes[size]} ${disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''} ${className}`
 
   if (href) {
