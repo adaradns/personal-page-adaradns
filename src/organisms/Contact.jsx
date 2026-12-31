@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import emailjs from '@emailjs/browser'
 import { Mail, Send, AlertCircle, CheckCircle } from 'lucide-react'
 import { Youtube } from '../atoms/BrandIcons'
@@ -19,6 +19,10 @@ const emailjsConfig = {
   publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
 }
 const emailjsReady = Object.values(emailjsConfig).every(Boolean)
+
+// reCAPTCHA v2 es opcional: si no hay site key, el form funciona sin captcha.
+const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY
+const recaptchaEnabled = Boolean(recaptchaSiteKey)
 
 const youtubeLink = {
   href: 'https://youtube.com/@codeaseguro',
@@ -48,11 +52,38 @@ export default function Contact() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState(null)
   const [submitting, setSubmitting] = useState(false)
+  const [captchaError, setCaptchaError] = useState(false)
+  const widgetIdRef = useRef(null)
   // El email se arma recien en el navegador (ver utils/email.js)
   const [contactEmail, setContactEmail] = useState('')
 
   useEffect(() => {
     setContactEmail(getEmail())
+  }, [])
+
+  // Carga el script de Google reCAPTCHA una sola vez (solo si hay site key).
+  useEffect(() => {
+    if (!recaptchaEnabled) return
+    if (document.querySelector('script[data-recaptcha]')) return
+    const script = document.createElement('script')
+    script.src = 'https://www.google.com/recaptcha/api.js?render=explicit'
+    script.async = true
+    script.defer = true
+    script.dataset.recaptcha = 'true'
+    document.head.appendChild(script)
+  }, [])
+
+  // Dibuja el widget cuando el contenedor aparece en el DOM.
+  const renderCaptcha = useCallback((node) => {
+    if (!recaptchaEnabled || !node || node.childElementCount > 0) return
+    const tryRender = () => {
+      if (window.grecaptcha && window.grecaptcha.render) {
+        widgetIdRef.current = window.grecaptcha.render(node, { sitekey: recaptchaSiteKey })
+      } else {
+        setTimeout(tryRender, 300)
+      }
+    }
+    tryRender()
   }, [])
 
   const contactLinks = [
@@ -100,12 +131,27 @@ export default function Contact() {
       setStatus('error')
       return
     }
+    // Verificacion del captcha (si esta habilitado).
+    let captchaToken
+    if (recaptchaEnabled) {
+      captchaToken = window.grecaptcha?.getResponse(widgetIdRef.current)
+      if (!captchaToken) {
+        setCaptchaError(true)
+        return
+      }
+      setCaptchaError(false)
+    }
     setSubmitting(true)
     try {
       await emailjs.send(
         emailjsConfig.serviceId,
         emailjsConfig.templateId,
-        { from_name: form.name, from_email: form.email, message: form.message },
+        {
+          from_name: form.name,
+          from_email: form.email,
+          message: form.message,
+          ...(captchaToken ? { 'g-recaptcha-response': captchaToken } : {}),
+        },
         emailjsConfig.publicKey,
       )
       setStatus('success')
@@ -115,6 +161,7 @@ export default function Contact() {
       setStatus('error')
     } finally {
       setSubmitting(false)
+      if (recaptchaEnabled) window.grecaptcha?.reset(widgetIdRef.current)
     }
   }
 
@@ -238,6 +285,17 @@ export default function Contact() {
                     />
                     {errors.message && <FieldError id="error-message">{errors.message}</FieldError>}
                   </div>
+
+                  {recaptchaEnabled && (
+                    <div>
+                      <div ref={renderCaptcha} />
+                      {captchaError && (
+                        <FieldError id="error-captcha">
+                          Confirmá que no sos un robot.
+                        </FieldError>
+                      )}
+                    </div>
+                  )}
 
                   <Button
                     type="submit"
