@@ -14,7 +14,7 @@ export function LogoMark({ className = 'h-9 w-9' }) {
 export default function Logo({ inverted = false }) {
   return (
     <a
-      href="#inicio"
+      href="/#inicio"
       className="inline-flex items-center gap-2.5 cursor-pointer group"
       aria-label="Adara, ir al inicio"
     >

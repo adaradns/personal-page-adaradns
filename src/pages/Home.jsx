@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import MainLayout from '../templates/MainLayout'
 import Hero from '../organisms/Hero'
 import Services from '../organisms/Services'
@@ -8,6 +9,13 @@ import Skills from '../organisms/Skills'
 import Contact from '../organisms/Contact'
 
 export default function Home() {
+  // Al llegar desde otra pagina (ej. /blog -> /#contacto) la seccion aun no existia
+  // cuando el navegador intento scrollear, asi que lo hacemos al montar.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView()
+  }, [])
+
   return (
     <MainLayout>
       <Hero />

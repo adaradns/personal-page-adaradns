@@ -6,10 +6,11 @@ import Button from '../atoms/Button'
 
 // "Proyectos" queda fuera mientras la seccion este oculta en Home.jsx
 const navItems = [
-  { href: '#servicios', label: 'Qué hago' },
-  { href: '#proceso', label: 'Cómo trabajo' },
-  { href: '#sobre-mi', label: 'Sobre mí' },
-  { href: '#habilidades', label: 'Tecnologías' },
+  { href: '/#servicios', label: 'Qué hago' },
+  { href: '/#proceso', label: 'Cómo trabajo' },
+  { href: '/#sobre-mi', label: 'Sobre mí' },
+  { href: '/#habilidades', label: 'Tecnologías' },
+  { href: '/blog', label: 'Blog' },
 ]
 
 export default function Navbar() {
@@ -49,7 +50,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">
-            <Button href="#contacto" variant="primary" size="sm">
+            <Button href="/#contacto" variant="primary" size="sm">
               Pedí un presupuesto
             </Button>
           </div>
@@ -77,7 +78,7 @@ export default function Navbar() {
               </li>
             ))}
             <li>
-              <NavLink href="#contacto" onClick={closeMenu}>
+              <NavLink href="/#contacto" onClick={closeMenu}>
                 Contacto
               </NavLink>
             </li>
