@@ -8,7 +8,26 @@ import { getPost, formatDate } from '../data/posts'
 function Block({ block }) {
   switch (block.type) {
     case 'p':
-      return <p>{block.text}</p>
+      if (!block.parts) return <p>{block.text}</p>
+      return (
+        <p>
+          {block.parts.map((part, i) =>
+            typeof part === 'string' ? (
+              part
+            ) : (
+              <a
+                key={i}
+                href={part.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600"
+              >
+                {part.text}
+              </a>
+            ),
+          )}
+        </p>
+      )
     case 'list':
       return (
         <ul className="space-y-4 pl-1" role="list">

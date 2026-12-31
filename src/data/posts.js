@@ -1,5 +1,5 @@
 // Cada post se arma con bloques para no tener que inyectar HTML.
-// Tipos de bloque: 'p' (parrafo), 'list' (items con termino y texto), 'quote', 'cta'.
+// Tipos de bloque: 'p' (parrafo: `text`, o `parts` con strings y { text, href } para enlaces),'list' (items con termino y texto), 'quote', 'cta'.
 export const posts = [
   {
     slug: 'en-salud-la-seguridad-no-puede-ser-un-agregado',
@@ -11,7 +11,14 @@ export const posts = [
     blocks: [
       {
         type: 'p',
-        text: 'Trabajar con datos de salud pesa distinto. En otros sistemas, un error puede ser una molestia o una pérdida de plata. En salud, puede ser de vida o muerte.',
+        parts: [
+          'Trabajar con datos de salud pesa distinto. En otros sistemas, un error puede ser una molestia o una pérdida de plata. En salud, puede ser de vida o muerte. Hace un tiempo ya había escrito sobre ',
+          {
+            text: 'IA y privacidad',
+            href: 'https://adaradns.hashnode.dev/curiosidades-y-datos-impactantes-sobre-la-inteligencia-artificial',
+          },
+          ', pensando en quienes la usan. En salud, esa responsabilidad es también de quienes construimos los sistemas.',
+        ],
       },
       {
         type: 'p',
