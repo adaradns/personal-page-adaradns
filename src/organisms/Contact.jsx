@@ -7,13 +7,18 @@ import ContactLink from '../molecules/ContactLink'
 import Button from '../atoms/Button'
 import { getEmail } from '../utils/email'
 
-function sanitize(value) {
-  return value.replace(/[<>&"'/\\]/g, '')
-}
-
 function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 }
+
+// Config de EmailJS leida en build. Si falta alguna, no intentamos enviar
+// y mostramos directamente el contacto por email.
+const emailjsConfig = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+}
+const emailjsReady = Object.values(emailjsConfig).every(Boolean)
 
 const youtubeLink = {
   href: 'https://youtube.com/@codeaseguro',
@@ -38,6 +43,8 @@ function FieldError({ id, children }) {
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
+  // Honeypot: un bot que autocompleta campos lo llena; una persona nunca lo ve.
+  const [botField, setBotField] = useState('')
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState(null)
   const [submitting, setSubmitting] = useState(false)
@@ -71,8 +78,7 @@ export default function Contact() {
 
   const handleChange = (e) => {
     const { name, value } = e.target
-    const clean = sanitize(value)
-    setForm((prev) => ({ ...prev, [name]: clean }))
+    setForm((prev) => ({ ...prev, [name]: value }))
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }))
     }
@@ -80,18 +86,27 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    // Si el honeypot tiene algo, fue un bot: cortamos en silencio.
+    if (botField) {
+      setStatus('success')
+      return
+    }
     const next = validate()
     if (Object.keys(next).length > 0) {
       setErrors(next)
       return
     }
+    if (!emailjsReady) {
+      setStatus('error')
+      return
+    }
     setSubmitting(true)
     try {
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        emailjsConfig.serviceId,
+        emailjsConfig.templateId,
         { from_name: form.name, from_email: form.email, message: form.message },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        emailjsConfig.publicKey,
       )
       setStatus('success')
       setForm({ name: '', email: '', message: '' })
@@ -154,6 +169,19 @@ export default function Contact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate aria-label="Formulario de contacto">
+                {/* Honeypot anti-bot: oculto para personas, ignorado por lectores de pantalla */}
+                <div className="absolute left-[-9999px]" aria-hidden="true">
+                  <label htmlFor="contact-website">No completar este campo</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={botField}
+                    onChange={(e) => setBotField(e.target.value)}
+                  />
+                </div>
                 <div className="flex flex-col gap-5">
                   <div>
                     <label htmlFor="contact-name" className={labelClass}>

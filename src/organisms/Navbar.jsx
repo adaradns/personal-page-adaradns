@@ -13,6 +13,13 @@ const navItems = [
   { href: '/blog', label: 'Blog' },
 ]
 
+// Un item queda activo si la URL actual esta en su ruta (ej. /blog y /blog/algun-post)
+function isActive(href) {
+  if (href.includes('#')) return false
+  const path = window.location.pathname.replace(/\/+$/, '')
+  return path === href || path.startsWith(`${href}/`)
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -43,7 +50,9 @@ export default function Navbar() {
         <ul className="hidden md:flex items-center gap-8" role="list">
           {navItems.map((item) => (
             <li key={item.href}>
-              <NavLink href={item.href}>{item.label}</NavLink>
+              <NavLink href={item.href} active={isActive(item.href)}>
+                {item.label}
+              </NavLink>
             </li>
           ))}
         </ul>
@@ -72,7 +81,7 @@ export default function Navbar() {
           <ul className="flex flex-col py-4 px-4 gap-4" role="list">
             {navItems.map((item) => (
               <li key={item.href}>
-                <NavLink href={item.href} onClick={closeMenu}>
+                <NavLink href={item.href} onClick={closeMenu} active={isActive(item.href)}>
                   {item.label}
                 </NavLink>
               </li>

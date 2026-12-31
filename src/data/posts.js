@@ -2,6 +2,31 @@
 // Tipos de bloque: 'p' (parrafo: `text`, o `parts` con strings y { text, href } para enlaces),'list' (items con termino y texto), 'quote', 'cta'.
 export const posts = [
   {
+    slug: 'ia-en-salud-quien-decide-que-datos-se-comparten',
+    title: 'IA en salud: ¿quién decide qué datos se comparten?',
+    date: '2026-12-31',
+    excerpt:
+      'Cuando una aplicación de salud le manda información a un modelo de IA, el paciente no elige qué compartir: lo elegimos quienes la diseñamos.',
+    tags: ['IA', 'Privacidad', 'Salud'],
+    blocks: [
+      {
+        type: 'p',
+        parts: [
+          'En abril de 2025 escribí en mi blog anterior sobre ',
+          {
+            text: 'curiosidades y datos impactantes de la inteligencia artificial',
+            href: 'https://adaradns.hashnode.dev/curiosidades-y-datos-impactantes-sobre-la-inteligencia-artificial',
+          },
+          '. Uno de los puntos era la privacidad: qué pasa con lo que escribimos en un chat de IA y por qué conviene no compartir datos sensibles.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Hoy retomo esa idea desde el otro lado. Ya no como usuaria que decide qué contar, sino como arquitecta que decide qué datos salen del sistema. Porque cuando una aplicación de salud le manda información a un modelo, el paciente no está eligiendo qué compartir: lo elegimos quienes la diseñamos.',
+      },
+    ],
+  },
+  {
     slug: 'en-salud-la-seguridad-no-puede-ser-un-agregado',
     title: 'En salud, la seguridad no puede ser un agregado',
     date: '2026-12-31',

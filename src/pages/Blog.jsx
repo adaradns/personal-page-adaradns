@@ -14,26 +14,27 @@ export default function Blog() {
 
   return (
     <MainLayout>
-      <section className="section-padding pt-32 md:pt-36" aria-label="Blog">
-        <div className="container-max max-w-3xl">
-          <SectionTitle subtitle="Cuento, sin tecnicismos, cómo pienso el software que construyo: qué cuido, por qué lo hago y qué tener en cuenta si estás por empezar un proyecto.">
+      {/* Mismo contenedor y padding horizontal que el nav, asi el titulo queda alineado con el logo */}
+      <section className="pt-32 md:pt-36 pb-20 md:pb-28" aria-label="Blog">
+        <div className="container-max px-4 md:px-8">
+          <SectionTitle className="max-w-2xl" subtitle="Cuento, sin tecnicismos, cómo pienso el software que construyo: qué cuido, por qué lo hago y qué tener en cuenta si estás por empezar un proyecto.">
             Blog
           </SectionTitle>
 
-          <ul className="space-y-6" role="list">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
             {sorted.map((post) => (
-              <li key={post.slug}>
+              <li key={post.slug} className="flex">
                 <a
                   href={`/blog/${post.slug}`}
-                  className="card block p-6 md:p-8 shadow-soft hover:shadow-lift hover:border-brand-200 transition-all duration-200 group"
+                  className="card flex flex-col w-full p-6 shadow-soft hover:shadow-lift hover:border-brand-200 transition-all duration-200 group"
                 >
                   <time dateTime={post.date} className="text-sm font-semibold text-brand-700">
                     {formatDate(post.date)}
                   </time>
-                  <h3 className="mt-2 font-heading text-2xl font-extrabold text-ink group-hover:text-brand-700 transition-colors duration-150">
+                  <h3 className="mt-2 font-heading text-xl font-extrabold leading-snug text-ink group-hover:text-brand-700 transition-colors duration-150">
                     {post.title}
                   </h3>
-                  <p className="mt-3 text-slate-600 leading-relaxed">{post.excerpt}</p>
+                  <p className="mt-3 flex-1 text-slate-600 leading-relaxed">{post.excerpt}</p>
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-2">
                       {post.tags.map((tag) => (
